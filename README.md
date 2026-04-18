@@ -1,44 +1,67 @@
-# Prediction-of-Wine-Quality
+# Prediction of Wine Quality
 
-<img src="https://miro.medium.com/max/875/1*2ayKmvVZCYaLPl-nmLLp5g.png">
+A deployed wine quality prediction app for Task 7. The app predicts a wine quality score from 11 chemical properties and estimates the probability that the wine is good quality.
 
-For this project, I used Kaggle’s Red Wine Quality dataset to build various classification models to predict whether a particular red wine is “good quality” or not. Each wine in this dataset is given a “quality” score between 0 and 10. For the purpose of this project, I converted the output to a binary output where each wine is either “good quality” (a score of 7 or higher) or not (a score below 7). The quality of a wine is determined by 11 input variables:
+## Live App
 
-    Fixed acidity
-    Volatile acidity
-    Citric acid
-    Residual sugar
-    Chlorides
-    Free sulfur dioxide
-    Total sulfur dioxide
-    Density
-    pH
-    Sulfates
-    Alcohol
+```text
+https://akanksha29122002.github.io/Prediction-of-Wine-Quality/
+```
 
-Objectives
+## Project Contents
 
-The objectives of this project are as follows:
+- `Wine_Quality.ipynb` keeps the original notebook from the referenced source project.
+- `winequality-red.csv` keeps the original red wine dataset from the source repository.
+- `datasets/winequality-white.csv` matches the task brief with `4898` observations and 11 independent variables.
+- `scripts/train_model.py` trains browser-friendly NumPy models and exports them to `docs/model.js`.
+- `docs/` contains the static web app deployed with GitHub Pages.
 
-    To experiment with different classification methods to see which yields the highest accuracy
-    To determine which features are the most indicative of a good quality wine
+## Model
 
-Steps included in this project:
+The exported app includes two models:
 
-    Importing Lib
-    Loading Data
-    Understanding Data
-    Missing Values
-    Exploring Variables(Data Anylasis)
-    Feature Selection
-    Proportion of Good vs Bad Wines
-    Preparing Data for Modelling
-    Applying different models
-    Choosing right model
-    Hurray you just completed the task !
-    
-CHEERS!
+- Ridge regression for predicting the 0-10 quality score.
+- Logistic regression for predicting whether quality is `7` or higher.
 
-<img src="http://media-cdn.tripadvisor.com/media/photo-s/10/28/86/6f/wine-cheers.jpg">
+Current exported model performance:
 
-Feel free to drop a star if you like it.
+- Regression RMSE: `0.7423`
+- Regression MAE: `0.5656`
+- Regression R2: `0.3023`
+- Classification accuracy: `0.8069`
+- Classification AUC: `0.7909`
+
+## Train The Browser Model
+
+```bash
+pip install -r requirements.txt
+python scripts/train_model.py
+```
+
+## Run Locally
+
+Open `docs/index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000 --directory docs
+```
+
+Then visit:
+
+```text
+http://localhost:8000
+```
+
+## Source
+
+Original reference repository:
+
+```text
+https://github.com/amberkakkar01/Prediction-of-Wine-Quality
+```
+
+White wine dataset source:
+
+```text
+https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-white.csv
+```

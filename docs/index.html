@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wine Quality Prediction</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-layout">
+      <section class="predictor" aria-labelledby="app-title">
+        <div class="topline">
+          <div>
+            <p class="eyebrow">Task 7</p>
+            <h1 id="app-title">Wine Quality Prediction</h1>
+          </div>
+          <div class="metric-card">
+            <span id="auc-score">0.00</span>
+            <p>AUC score</p>
+          </div>
+        </div>
+
+        <div class="result-grid" aria-live="polite">
+          <div class="result-panel">
+            <p>Predicted quality</p>
+            <strong id="quality-score">0.0</strong>
+            <span id="quality-label">Ready to predict</span>
+          </div>
+          <div class="result-panel accent">
+            <p>Good quality probability</p>
+            <strong id="good-probability">0%</strong>
+            <span>Quality score 7 or higher</span>
+          </div>
+        </div>
+
+        <form id="prediction-form">
+          <div class="input-grid" id="input-grid"></div>
+
+          <div class="actions">
+            <button type="submit">Predict Quality</button>
+            <button class="secondary-button" id="reset-form" type="button">Reset</button>
+          </div>
+        </form>
+
+        <section class="insight-grid" aria-label="Model notes">
+          <div>
+            <h2>Model Error</h2>
+            <p id="error-text">Mean absolute error: 0.00 quality points.</p>
+          </div>
+          <div>
+            <h2>Dataset</h2>
+            <p id="dataset-text">Trained from white wine quality observations.</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="visual-panel" aria-label="Wine quality notes">
+        <img
+          src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80"
+          alt="Wine bottles displayed on shelves"
+        >
+        <div class="visual-copy">
+          <p id="mean-quality">Average quality: 0.0</p>
+          <span>Estimate wine quality from acidity, sugar, sulfur dioxide, pH, sulphates, alcohol, and density.</span>
+        </div>
+      </aside>
+    </main>
+
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
